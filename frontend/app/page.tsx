@@ -31,6 +31,41 @@ export default function Home() {
   }
   useEffect(()=>{load();},[]);
   async function submitBooking(){
+  if(!applicant||!purpose||!start||!end){
+    alert("請填寫申請人、用途及起訖時間");
+    return;
+  }
+
+  try {
+    const r = await fetch(`${API}/api/bookings`, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        applicant,
+        purpose,
+        venue_name: venue,
+        start_at: start,
+        end_at: end
+      })
+    });
+
+    if(!r.ok){
+      const message = await r.text();
+      alert(`送出失敗（HTTP ${r.status}）：${message}`);
+      return;
+    }
+
+    setApplicant("");
+    setPurpose("");
+    setStart("");
+    setEnd("");
+    await load();
+    alert("申請已送出（目前狀態：待審核）");
+
+  } catch(error) {
+    alert(`連線錯誤：${String(error)}`);
+  }
+}
     if(!applicant||!purpose||!start||!end){alert("請填寫申請人、用途及起訖時間");return;}
     const r=await fetch(`${API}/api/bookings`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({applicant,purpose,venue_name:venue,start_at:start,end_at:end})});
     if(!r.ok){alert("送出失敗，請檢查時間設定");return;}
