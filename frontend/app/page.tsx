@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = "";= process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 type Venue = {id:number;name:string;location:string;capacity:number;status:string;description:string};
 type Equipment = {id:number;name:string;category:string;total:number;available:number};
 type Booking = {id:number;applicant:string;purpose:string;venue_name:string;start_at:string;end_at:string;status:string};
